@@ -1,0 +1,1 @@
+document.getElementById('date').textContent=new Intl.DateTimeFormat('en',{day:'2-digit',month:'short',year:'numeric'}).format(new Date());document.getElementById('pay').addEventListener('click',()=>alert('Membership target: $20 for 30 days. This preview does not accept payments yet. Secure payment and membership activation will be added through the backend.'));
