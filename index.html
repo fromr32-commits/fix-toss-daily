@@ -1,16 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>FIX TOSS DAILY</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>FIX TOSS DAILY</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script defer src="app.js"></script>
+</head>
 <body>
-<header><div class="logo">FT</div><div><b>FIX TOSS DAILY</b><small>CRICKET TOSS DASHBOARD</small></div></header>
+<header><div class="brandmark">FT</div><div><b>FIX TOSS DAILY</b><small>CRICKET TOSS DASHBOARD</small></div></header>
 <main>
-<section class="hero"><small>WELCOME TO</small><h1>FIX TOSS <em>DAILY</em></h1><p>Daily cricket toss updates, match details and transparent results.</p><span class="pill">🏏 TWO DAILY UPDATES</span></section>
-<section class="stats"><div><small>Today's updates</small><b>2</b></div><div><small>Displayed odds</small><b>1.95</b></div><div><small>Membership</small><b>$20</b><small>30 days</small></div></section>
-<div class="heading"><div><small>MATCH CENTRE</small><h2>Today's Toss</h2></div><span id="date"></span></div>
-<section class="matches">
-<article class="match"><div class="top"><small>MATCH 01</small><label>UPCOMING</label></div><div class="teams"><b>Team A</b><span>VS</span><b>Team B</b></div><p>Prediction: <strong>Awaiting admin update</strong></p><div class="odds">Toss odds <b>1.95</b></div></article>
-<article class="match"><div class="top"><small>MATCH 02</small><label>UPCOMING</label></div><div class="teams"><b>Team C</b><span>VS</span><b>Team D</b></div><p>Prediction: <strong>Awaiting admin update</strong></p><div class="odds">Toss odds <b>1.95</b></div></article>
-</section>
-<div class="heading"><div><small>PERFORMANCE</small><h2>Latest Results</h2></div></div><section class="empty"><b>No results published yet</b><p>Verified results will appear here after admin publication.</p></section>
-<section class="membership"><small>MEMBERSHIP</small><h2>Premium Access</h2><strong>$20 <small>/ 30 days</small></strong><p>Payment and membership activation will be connected after backend setup.</p><button id="pay">Membership information</button><small class="note">Preview only — no payment is collected.</small></section>
-<nav><a href="#top">⌂<small>Home</small></a><a href="#matches">🏏<small>Toss</small></a><a href="#results">▤<small>Results</small></a><a href="#membership">♛<small>Account</small></a></nav>
-</main><script src="app.js"></script></body></html>
+<section class="hero"><p>WELCOME TO</p><h1>FIX TOSS <em>DAILY</em></h1><div>Daily cricket toss updates, match details and transparent results.</div><span>🏏 TWO DAILY UPDATES</span></section>
+<div class="stats"><article><small>Today's updates</small><strong>2</strong></article><article><small>Displayed odds</small><strong>1.95</strong></article><article><small>Membership</small><strong>$20</strong><small>30 days</small></article></div>
+<nav id="tabs"><button data-tab="home" class="active">⌂<small>Home</small></button><button data-tab="toss">🏏<small>Toss</small></button><button data-tab="results">▤<small>Results</small></button><button data-tab="account">♛<small>Account</small></button></nav>
+<section id="home" class="view"><p class="eyebrow">MATCH CENTRE</p><h2>Today's Toss</h2><div id="todayCards" class="cards"><p class="muted">Loading toss updates…</p></div></section>
+<section id="toss" class="view hidden"><p class="eyebrow">DAILY UPDATES</p><h2>Toss Updates</h2><div id="allCards" class="cards"></div></section>
+<section id="results" class="view hidden"><p class="eyebrow">PERFORMANCE</p><h2>Latest Results</h2><div id="resultCards" class="cards"><div class="panel muted">Loading results…</div></div></section>
+<section id="account" class="view hidden"><p class="eyebrow">MEMBERSHIP</p><h2>Premium Access</h2><div class="membership"><strong>$20 <small>/ 30 days</small></strong><p>Membership activation is handled by the administrator.</p><p class="muted">Contact the channel admin for subscription and payment details.</p></div>
+<div class="panel"><h3>Admin Login</h3><label>Email<input id="email" type="email" autocomplete="username" placeholder="Admin email"></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label><button id="loginBtn" class="gold">Login</button><p id="loginMsg" class="muted"></p></div>
+<div id="adminPanel" class="panel hidden"><h3>Admin Dashboard</h3><p id="adminStatus" class="muted">Signed in</p><h3>Add / Update Toss</h3>
+<label>Date<input id="match_date" type="date"></label><label>Match number<select id="match_no"><option value="1">Match 01</option><option value="2">Match 02</option></select></label>
+<label>Team A<input id="team_a" placeholder="Team A"></label><label>Team B<input id="team_b" placeholder="Team B"></label>
+<label>Prediction / toss pick<input id="prediction" placeholder="Enter toss update"></label><label>Odds<input id="odds" type="number" step="0.01" value="1.95"></label>
+<label>Result<select id="result"><option value="pending">Pending</option><option value="win">Win</option><option value="loss">Loss</option></select></label>
+<label class="check"><input id="published" type="checkbox" checked> Publish update</label>
+<button id="saveToss" class="gold">Save Toss</button><button id="logoutBtn" class="secondary">Logout</button><p id="adminMsg" class="muted"></p><div id="adminList"></div></div></section>
+</main><footer>FIX TOSS DAILY · Please bet responsibly. Predictions are not guarantees.</footer>
+</body></html>
